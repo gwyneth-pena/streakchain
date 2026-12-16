@@ -3,6 +3,8 @@ import { Meta, Title } from '@angular/platform-browser';
 import { RouterModule } from '@angular/router';
 import { environment } from '../../../environments/environment';
 
+const HUBSPOT_SCRIPT_ID = 'hubspot-forms-embed';
+
 @Component({
   selector: 'app-home',
   imports: [RouterModule],
@@ -26,21 +28,40 @@ export class Home {
   }
 
   loadContactForm() {
-    const script = document.createElement('script');
-    script.src = 'https://js-na2.hsforms.net/forms/embed/244012357.js';
-    script.defer = true;
 
+    const renderForm = () => {
+      const hbspt = (window as any).hbspt;
+      const target = document.getElementById('hubspot-form');
+      if (!hbspt?.forms || !target) return;
+
+      target.innerHTML = '';
+      hbspt.forms.create({
+        region: 'na2',
+        portalId: '244012357',
+        formId: 'b85d658a-d716-4d68-b49b-4e210f3a8a38',
+        target: '#hubspot-form',
+      });
+    };
+
+    if ((window as any).hbspt?.forms) {
+      renderForm();
+      return;
+    }
+
+    const existing = document.getElementById(HUBSPOT_SCRIPT_ID) as HTMLScriptElement | null;
+    if (existing) {
+      existing.addEventListener('load', renderForm);
+      return;
+    }
+
+    const script = document.createElement('script');
+    script.id = HUBSPOT_SCRIPT_ID;
+    script.src = 'https://js-na2.hsforms.net/forms/v2.js';
+    script.defer = true;
     script.onload = () => {
-      console.log('HubSpot script loaded');
+      renderForm();
     };
 
     document.body.appendChild(script);
-
-    const target = document.getElementById('hubspot-form');
-    if (target) {
-      target.setAttribute('data-region', 'na2');
-      target.setAttribute('data-form-id', 'b85d658a-d716-4d68-b49b-4e210f3a8a38');
-      target.setAttribute('data-portal-id', '244012357');
-    }
   }
 }
