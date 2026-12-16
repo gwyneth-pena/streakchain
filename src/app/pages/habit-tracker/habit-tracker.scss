@@ -1,15 +1,29 @@
+@use '../../../../public/styles/colors.scss' as *;
+
 .habit-tracker-container {
   min-height: calc(100vh - 120px);
+  background: linear-gradient(180deg, rgba($primary, 0.05), transparent 220px);
 }
 
 .habit-tracker-card {
   max-width: 1400px;
   margin: 0 auto;
+  background: $surface;
+  border: 1px solid $border-soft;
+  border-radius: $radius-xl;
+  box-shadow: $shadow-md;
+  overflow: hidden;
+
+  .card-body {
+    padding: 2rem !important;
+  }
 }
 
 .add-habit-btn,
 .download-btn {
   font-size: 0.9rem;
+  font-weight: 600;
+  white-space: nowrap;
 }
 
 .frequency-icon {
@@ -20,14 +34,30 @@
   font-size: 0.95rem;
 }
 
+// Month navigator: a single pill with arrows on each side
 .year-pill {
-  min-width: 140px;
+  min-width: 170px;
   text-align: center;
+  font-weight: 700;
+  color: $text-body;
+  background: $surface;
+  border: 1px solid $border-soft !important;
 }
 
 .year-arrow-rounded-circle {
   height: 40px;
   width: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-color: $border-soft;
+  background: $surface;
+
+  &:hover {
+    background: $surface-hover;
+    border-color: rgba($primary, 0.3);
+    color: $primary;
+  }
 }
 
 .calendar-table {
@@ -35,46 +65,95 @@
 
   .table-responsive {
     overflow-x: auto;
+    border-color: $border-soft !important;
+    border-radius: $radius-lg !important;
   }
 
   .table {
     font-size: 0.9rem;
     min-width: 760px;
+    margin-bottom: 0;
+
+    > :not(caption) > * > * {
+      padding: 0.6rem 0.5rem;
+      border-bottom-color: $border-soft;
+    }
+
   }
 
+  // Day header: small weekday label under the date number
   th > div {
     display: flex;
     flex-direction: column;
     align-items: center;
+    line-height: 1.2;
 
     .fw-bold {
-      font-weight: 600;
+      font-weight: 700;
+      font-size: 0.9rem;
     }
 
     .text-muted {
-      font-size: 0.75rem;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
     }
   }
 
+  // Highlight the current day column (brand color, not hard-coded blue)
   .today-column {
-    background-color: rgba(13, 110, 253, 0.1);
-    color: #0d6efd;
+    background-color: rgba($primary, 0.08) !important;
+    color: $primary;
   }
 
+  thead .today-column {
+    background-color: rgba($primary, 0.14) !important;
+  }
+
+  // Habit name column stays visible when scrolling horizontally
   .habit-column {
-    min-width: 180px;
-    max-width: 180px;
+    min-width: 200px;
+    max-width: 200px;
     position: sticky;
     left: 0;
-    background: var(--bs-body-bg);
-    box-shadow: inset -1px 0 0 rgba(15, 23, 42, 0.08);
-    border-left: 3px solid var(--border-color, transparent);
+    z-index: 1;
+    background: $surface;
+    box-shadow: inset -1px 0 0 $border-soft;
+    border-left: 4px solid var(--border-color, transparent);
+    font-weight: 600;
+  }
+
+  thead .habit-column {
+    background: $surface-muted;
+    z-index: 2;
+  }
+
+  // Each day cell is a larger click target with a soft hover
+  td:not(.habit-column):not(.frequency) {
+    cursor: pointer;
+    transition: background-color 0.12s ease;
+    height: 46px;
+  }
+
+  td:not(.habit-column):not(.frequency):hover {
+    background-color: $surface-hover;
   }
 
   .habit-options {
     font-size: 1rem;
-    color: #6f6362;
+    color: $text-muted;
     display: none;
+
+    i {
+      padding: 4px;
+      border-radius: $radius-sm;
+      transition: background-color 0.15s ease, color 0.15s ease;
+
+      &:hover {
+        background: $surface-hover;
+        color: $primary;
+      }
+    }
   }
 
   tr:hover .habit-options,
@@ -82,8 +161,10 @@
     display: inline-block;
   }
 
+  // Goal reached: soft green based on the success color
   .bg-meet {
-    background-color: #aee6bd;
+    background-color: rgba($success, 0.22) !important;
+    color: $text-body !important;
   }
 
   .no-outer-borders thead tr:first-child {
@@ -105,9 +186,53 @@
   }
 }
 
+// Touch devices have no hover, so edit/delete icons must always be visible
+@media (hover: none) {
+  .calendar-table .habit-options {
+    display: inline-block;
+  }
+}
+
 @media (max-width: 767.98px) {
   .habit-tracker-card {
-    border-radius: 1.25rem !important;
+    border-radius: $radius-lg;
+
+    .card-body {
+      padding: 1.25rem !important;
+    }
+  }
+
+  .calendar-table {
+    // Hint that the grid scrolls sideways
+    &::before {
+      content: 'Swipe sideways to see all days →';
+      display: block;
+      text-align: right;
+      font-size: 0.72rem;
+      color: $text-muted;
+      margin-bottom: 0.35rem;
+    }
+
+    .table {
+      min-width: 900px;
+      font-size: 0.8rem;
+    }
+
+    .habit-column {
+      min-width: 118px;
+      max-width: 118px;
+      font-size: 0.82rem;
+      padding-left: 0.5rem !important;
+      padding-right: 0.4rem !important;
+    }
+
+    td:not(.habit-column):not(.frequency) {
+      height: 40px;
+    }
+  }
+
+  .frequency-icon {
+    font-size: 1.05rem;
   }
 
   .mobile-controls {
