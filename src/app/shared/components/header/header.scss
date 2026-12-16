@@ -1,49 +1,89 @@
+@use '../../../../../public/styles/colors.scss' as *;
+
+:host {
+  display: block;
+  position: sticky;
+  top: 0;
+  z-index: 1030;
+}
+
 .navbar {
+  background-color: rgba($surface, 0.85) !important;
+  backdrop-filter: saturate(180%) blur(12px);
+  -webkit-backdrop-filter: saturate(180%) blur(12px);
+  border-bottom: 1px solid $border-soft;
+  box-shadow: none !important;
   transition: box-shadow 0.2s ease;
 }
 
 .navbar-brand img {
-  border-radius: 6px;
+  border-radius: $radius-sm;
   width: 180px;
 }
 
 .nav-link {
   cursor: pointer;
+  border-radius: $radius-sm;
+  padding: 0.45rem 0.75rem !important;
+  transition: background-color 0.15s ease, color 0.15s ease;
+
+  &:hover {
+    background-color: $surface-hover;
+    color: $primary !important;
+  }
+}
+
+.navbar-toggler {
+  border-radius: $radius-sm;
+  padding: 0.35rem 0.5rem;
 }
 
 .dropdown-menu {
-  border-radius: 10px;
-  min-width: 180px;
+  border-radius: $radius-md;
+  min-width: 200px;
+  margin-top: 0.5rem;
 }
 
 .dropdown-item {
-  padding: 0.6rem 1rem;
+  padding: 0.6rem 0.85rem;
+  border-radius: $radius-sm;
 }
 
 .dropdown-item:hover {
-  background-color: #f4f7ff;
+  background-color: $surface-hover;
 }
 
-.btn{
-    width: 150px !important;
+// Mobile menu links
+.navbar-collapse a:not(.btn) {
+  padding: 0.5rem 0.25rem;
+  font-weight: 500;
+  transition: color 0.15s ease;
+
+  &:hover {
+    color: $primary !important;
+  }
+}
+
+.btn {
+  width: 150px !important;
+  border-radius: $radius-sm;
 }
 
 @media screen and (max-width: 990px) {
-    .btn{
-        width: 100% !important;
-        margin-top: 10px !important;
+  .btn {
+    width: 100% !important;
+    margin-top: 10px !important;
+  }
+
+  .navbar {
+    img {
+      width: 140px !important;
     }
 
-    .navbar{
-
-        img{
-          width: 140px !important;
-        }
-
-        .navbar-toggler:focus{
-          outline: none !important;
-          border: none !important;  
-          box-shadow: none !important;
-        }
+    .navbar-toggler:focus {
+      outline: none !important;
+      border: none !important;
+      box-shadow: none !important;
     }
+  }
 }

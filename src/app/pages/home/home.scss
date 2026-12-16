@@ -1,66 +1,101 @@
 @use '../../../../public/styles/colors.scss' as *;
 
-.shape-divider {
-    width: 100%;
-    overflow: hidden;
-    line-height: 0;
-    background-color: $primary;
+.hero {
+  h1 {
+    font-size: clamp(2.2rem, 4.5vw, 3.4rem);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
 
-    svg {
-        position: relative;
-        display: block;
-        width: calc(100% + 1.3px);
-        height: 69px;
-    }
-
-    .shape-fill {
-        fill: #FFFFFF;
-    }
+  p {
+    font-size: 1.15rem;
+    color: $text-muted;
+  }
 }
 
-.card {
-    color: #515151;
+.shape-divider {
+  width: 100%;
+  overflow: hidden;
+  line-height: 0;
+  background-color: $primary;
 
-    h5 {
-        color: $primary;
-        margin-bottom: 15px;
-        font-weight: 700;
-    }
+  svg {
+    position: relative;
+    display: block;
+    width: calc(100% + 1.3px);
+    height: 69px;
+  }
 
-    p {
-        line-height: 1.5;
-    }
+  .shape-fill {
+    fill: $surface;
+  }
+}
 
-    img{
-        margin: auto;
-        padding-bottom: 20px;
-        width: 180px;
-    }
+.feature-card {
+  border: 1px solid $border-soft;
+  border-radius: $radius-lg;
+  background: $surface;
+  color: $text-muted;
+  box-shadow: $shadow-md;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: $shadow-lg;
+  }
+
+  h5 {
+    color: $text-body;
+    margin-bottom: 0.75rem;
+    font-weight: 700;
+  }
+
+  p {
+    line-height: 1.6;
+  }
+
+  img {
+    margin: auto;
+    padding-bottom: 20px;
+    width: 180px;
+  }
 }
 
 footer {
-  background-color: #f8f9fa;
+  background-color: $surface;
+  border-top: 1px solid $border-soft;
+
+  h2 {
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+
+  p {
+    line-height: 1.6;
+    color: $text-muted;
+  }
 
   .contact-info {
-    font-size: 1.2rem;
-    color: #515151;
+    font-size: 1.05rem;
+    color: $text-body;
 
     i {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 32px !important;
-      height: 32px !important;
-      padding: 10px !important;
-      margin-right: 10px;
-      background-color: $primary;
-      color: #fff;
-      border-radius: 50%;
-      font-size: 1rem;
+      width: 36px !important;
+      height: 36px !important;
+      padding: 0 !important;
+      margin-right: 12px;
+      background: rgba($primary, 0.1);
+      color: $primary;
+      border-radius: $radius-sm;
+      font-size: 1.1rem;
     }
 
     a {
-      color: #515151;
+      color: $text-body;
       text-decoration: none;
 
       &:hover {
@@ -69,20 +104,10 @@ footer {
       }
     }
   }
-
-  h2 {
-    font-weight: 700;
-  }
-
-  p {
-    line-height: 1.6;
-  }
 }
 
-@media (max-width: 768px){
-  footer {
-    .contact-info a {
-      font-size: 14px;
-    }
+@media (max-width: 768px) {
+  footer .contact-info a {
+    font-size: 0.95rem;
   }
 }

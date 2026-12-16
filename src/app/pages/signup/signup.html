@@ -1,122 +1,120 @@
-<div class="container py-5 px-2">
-  <div class="row px-2 px-md-5 d-flex align-items-center justify-content-center">
-    <div class="col-md-8">
-      <div class="d-none d-md-flex align-items-center justify-content-center h-100 px-5">
-        <img
-          src="/images/signup.svg"
-          alt="Sign Up"
-          class="img-fluid mx-auto d-block"
-          style="width: 80% !important"
-        />
-      </div>
+<div class="auth-page">
+  <div class="auth-card row g-0">
+    <div class="auth-illustration col-md-6 d-none d-md-flex">
+      <img src="/images/signup.svg" alt="Sign Up" class="img-fluid" />
     </div>
-    <div class="col-md-4">
-      <div>
-        <h2>Sign Up</h2>
-        <p>Sign up to start tracking your habits.</p>
 
-        <form class="form pt-3" (submit)="submitForm($event)" novalidate>
-          <div class="row">
-            <div class="col-md-12 mb-2">
-              <div class="form-floating">
-                <input
-                  type="text"
-                  class="form-control"
-                  id="firstName"
-                  [field]="signUpForm.firstname"
-                  [ngClass]="{
-                    'is-invalid': signUpForm.firstname().invalid() && isFormSubmitted
-                  }"
-                  placeholder="First Name"
-                />
-                <label for="firstName" class="form-label">First Name</label>
-              </div>
-              @if(signUpForm.firstname().invalid() && isFormSubmitted) { @for(error of
-              signUpForm.firstname().errors(); track error.message) {
-              <small class="text-danger">
-                {{ error.message }}
-              </small>
-              } }
-            </div>
-            <div class="col-md-12 mb-2">
-              <div class="form-floating">
-                <input
-                  type="text"
-                  class="form-control"
-                  id="lastName"
-                  [field]="signUpForm.lastname"
-                  [ngClass]="{
-                    'is-invalid': signUpForm.lastname().invalid() && isFormSubmitted
-                  }"
-                  placeholder="Last Name"
-                />
-                <label for="lastName" class="form-label">Last Name</label>
-              </div>
-              @if(signUpForm.lastname().invalid() && isFormSubmitted) { @for(error of
-              signUpForm.lastname().errors(); track error.message) {
-              <small class="text-danger">
-                {{ error.message }}
-              </small>
-              } }
-            </div>
+    <div class="auth-form col-12 col-md-6">
+      <h2 class="auth-title">Create your account</h2>
+      <p class="auth-subtitle">Sign up to start tracking your habits.</p>
 
-            <div class="col-md-12 mb-2">
-              <div class="form-floating">
-                <input
-                  type="email"
-                  class="form-control"
-                  id="email"
-                  [field]="signUpForm.email"
-                  [ngClass]="{
-                    'is-invalid': signUpForm.email().invalid() && isFormSubmitted
-                  }"
-                  placeholder="Email Address"
-                />
-                <label for="email" class="form-label">Email Address</label>
-              </div>
-              @if(signUpForm.email().invalid() && isFormSubmitted) { @for(error of
-              signUpForm.email().errors(); track error.message) {
-              <small class="text-danger">
-                {{ error.message }}
-              </small>
-              } }
+      <form (submit)="submitForm($event)" novalidate>
+        <div class="row g-3">
+          <div class="col-12 col-sm-6">
+            <div class="form-floating">
+              <input
+                type="text"
+                class="form-control"
+                id="firstName"
+                [field]="signUpForm.firstname"
+                [ngClass]="{
+                  'is-invalid': signUpForm.firstname().invalid() && isFormSubmitted
+                }"
+                placeholder="First Name"
+              />
+              <label for="firstName" class="form-label">First Name</label>
             </div>
-
-            <div class="col-md-12">
-              <div class="form-floating">
-                <input
-                  type="password"
-                  class="form-control"
-                  id="password"
-                  [field]="signUpForm.password"
-                  [ngClass]="{
-                    'is-invalid': signUpForm.password().invalid() && isFormSubmitted
-                  }"
-                  placeholder="Password"
-                />
-                <label for="password" class="form-label">Password</label>
-              </div>
-              @if(signUpForm.password().invalid() && isFormSubmitted) { @for(error of
-              signUpForm.password().errors(); track error.message) {
-              <small class="text-danger">
-                {{ error.message }}
-              </small>
-              } }
-            </div>
+            @if(signUpForm.firstname().invalid() && isFormSubmitted) { @for(error of
+            signUpForm.firstname().errors(); track error.message) {
+            <small class="text-danger">
+              {{ error.message }}
+            </small>
+            } }
           </div>
-          <div class="mx-auto mt-2" style="width: 250px">
-            <button type="submit" class="btn btn-primary mt-4 mb-2 w-100">Sign Up</button>
-            <app-google-sign-in-button
-              (googleTokenId)="handleGoogleSignUp($event)"
-            ></app-google-sign-in-button>
+
+          <div class="col-12 col-sm-6">
+            <div class="form-floating">
+              <input
+                type="text"
+                class="form-control"
+                id="lastName"
+                [field]="signUpForm.lastname"
+                [ngClass]="{
+                  'is-invalid': signUpForm.lastname().invalid() && isFormSubmitted
+                }"
+                placeholder="Last Name"
+              />
+              <label for="lastName" class="form-label">Last Name</label>
+            </div>
+            @if(signUpForm.lastname().invalid() && isFormSubmitted) { @for(error of
+            signUpForm.lastname().errors(); track error.message) {
+            <small class="text-danger">
+              {{ error.message }}
+            </small>
+            } }
           </div>
-        </form>
-      </div>
-      <div class="mt-5 w-100 text-center">
-        <small>
-          Already have an account?
-          <a routerLink="/login" class="text-primary pointer">Sign in</a>
-        </small>
+
+          <div class="col-12">
+            <div class="form-floating">
+              <input
+                type="email"
+                class="form-control"
+                id="email"
+                [field]="signUpForm.email"
+                [ngClass]="{
+                  'is-invalid': signUpForm.email().invalid() && isFormSubmitted
+                }"
+                placeholder="Email Address"
+              />
+              <label for="email" class="form-label">Email Address</label>
+            </div>
+            @if(signUpForm.email().invalid() && isFormSubmitted) { @for(error of
+            signUpForm.email().errors(); track error.message) {
+            <small class="text-danger">
+              {{ error.message }}
+            </small>
+            } }
+          </div>
+
+          <div class="col-12">
+            <div class="form-floating">
+              <input
+                type="password"
+                class="form-control"
+                id="password"
+                [field]="signUpForm.password"
+                [ngClass]="{
+                  'is-invalid': signUpForm.password().invalid() && isFormSubmitted
+                }"
+                placeholder="Password"
+              />
+              <label for="password" class="form-label">Password</label>
+            </div>
+            @if(signUpForm.password().invalid() && isFormSubmitted) { @for(error of
+            signUpForm.password().errors(); track error.message) {
+            <small class="text-danger">
+              {{ error.message }}
+            </small>
+            } }
+          </div>
+        </div>
+
+        <div class="auth-actions">
+          <button type="submit" class="btn btn-primary">Create account</button>
+        </div>
+
+        <div class="auth-divider"><span>or</span></div>
+
+        <div class="auth-google">
+          <app-google-sign-in-button
+            (googleTokenId)="handleGoogleSignUp($event)"
+          ></app-google-sign-in-button>
+        </div>
+      </form>
+
+      <div class="auth-footer">
+        Already have an account?
+        <a routerLink="/login" class="auth-link pointer">Sign in</a>
       </div>
     </div>
   </div>
