@@ -7,6 +7,7 @@ import { lastValueFrom } from 'rxjs';
 import { CommonModule } from '@angular/common';
 import { HotToastService } from '@ngxpert/hot-toast';
 import { environment } from '../../../environments/environment';
+import { DateService } from '../../shared/services/date-service';
 
 @Component({
   selector: 'app-yearly-streaks',
@@ -16,21 +17,7 @@ import { environment } from '../../../environments/environment';
 })
 export class YearlyStreaks {
   currentYear = signal(new Date().getFullYear());
-  months = {
-    1: 'January',
-    2: 'February',
-    3: 'March',
-    4: 'April',
-    5: 'May',
-    6: 'June',
-    7: 'July',
-    8: 'August',
-    9: 'September',
-    10: 'October',
-    11: 'November',
-    12: 'December',
-  };
-  monthEntries = Object.entries(this.months);
+  monthEntries = signal<any>([]);
   habits = signal<Habit[] | null>(null);
   habitLogsByYear = signal<HabitLogsPerYear | null>({});
   appName = environment.APP_NAME;
@@ -42,6 +29,7 @@ export class YearlyStreaks {
     private meta: Meta,
     private spinner: NgxSpinnerService,
     private toast: HotToastService,
+    private dateService: DateService,
   ) {
     this.title.setTitle(`Annual Logs | ${this.appName}`);
     this.meta.addTag({ name: 'description', content: 'Check your Annual Logs.' });
@@ -54,6 +42,7 @@ export class YearlyStreaks {
   }
 
   ngOnInit() {
+    this.monthEntries.set(this.dateService.monthsObj);
     this.getHabits();
   }
 

@@ -53,7 +53,7 @@
             <thead class="table-light">
               <tr>
                 <th class="habit-column text-start">Habits</th>
-                @for (month of monthEntries; track month[0]) {
+                @for (month of monthEntries(); track month[0]) {
                   <th class="text-center text-uppercase small fw-semibold text-muted">
                     {{ month[1] }}
                   </th>
@@ -73,7 +73,7 @@
                       <span>{{ habit.name }}</span>
                     </div>
                   </td>
-                  @for (month of monthEntries; track month[0]) {
+                  @for (month of monthEntries(); track month[0]) {
                     <td
                       class="pointer text-center fw-bold log-nums"
                       [ngStyle]="{

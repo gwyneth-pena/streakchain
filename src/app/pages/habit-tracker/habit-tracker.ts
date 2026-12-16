@@ -11,6 +11,7 @@ import { SaveHabit } from './modals/save-habit/save-habit';
 import { Confirmation } from '../../shared/components/modals/confirmation/confirmation';
 import { Notes } from '../../shared/components/notes/notes';
 import { environment } from '../../../environments/environment';
+import { CurrentMonthYear, DateService } from '../../shared/services/date-service';
 
 @Component({
   selector: 'app-habit-tracker',
@@ -30,29 +31,14 @@ export class HabitTracker {
 
   now = new Date();
 
-  currentMonthYear: {
-    month: string;
-    year: number;
-    date: Date;
-    monthNumber: number;
-    numberOfDays: number;
-  } = {
-    date: this.now,
+  currentMonthYear: CurrentMonthYear = {
     month: this.now.toLocaleString('default', { month: 'long' }),
     year: this.now.getFullYear(),
+    date: this.now,
     monthNumber: this.now.getMonth() + 1,
     numberOfDays: new Date(this.now.getFullYear(), this.now.getMonth() + 1, 0).getDate(),
   };
 
-  dayNames: { [key: string]: string } = {
-    0: 'Sun',
-    1: 'Mon',
-    2: 'Tue',
-    3: 'Wed',
-    4: 'Thu',
-    5: 'Fri',
-    6: 'Sat',
-  };
   appName = environment.APP_NAME;
 
   constructor(
@@ -61,6 +47,7 @@ export class HabitTracker {
     private habitLogService: HabitLogService,
     private toast: HotToastService,
     private spinner: NgxSpinnerService,
+    private dateService: DateService,
     private title: Title,
     private meta: Meta,
   ) {
@@ -73,44 +60,14 @@ export class HabitTracker {
     });
   }
 
-  getNewCurrentMonthYear(monthIncrement: number) {
-    const currentDate = this.currentMonthYear.date;
-    const newDate = new Date(currentDate.getFullYear(), currentDate.getMonth() + monthIncrement, 1);
-    const numberOfDays = new Date(newDate.getFullYear(), newDate.getMonth() + 1, 0).getDate();
-    this.currentMonthYear = {
-      month: newDate.toLocaleString('default', { month: 'long' }),
-      year: newDate.getFullYear(),
-      date: newDate,
-      monthNumber: newDate.getMonth() + 1,
-      numberOfDays: numberOfDays,
-    };
+  getCalendarDays() {
+    this.calendarDays.set(this.dateService.getCalendarDays());
   }
 
   onCurrentMonthYearChange(monthIncrement: number) {
-    this.getNewCurrentMonthYear(monthIncrement);
+    this.currentMonthYear = this.dateService.getNewCurrentMonthYear(monthIncrement);
     this.getCalendarDays();
     this.getHabits();
-  }
-
-  getCalendarDays() {
-    const { monthNumber, year } = this.currentMonthYear;
-    const numberOfDays = new Date(year, monthNumber, 0).getDate();
-    const today = new Date();
-    const calendarDays = [];
-
-    for (let i = 1; i <= numberOfDays; i++) {
-      const date = new Date(year, monthNumber - 1, i);
-      calendarDays.push({
-        day: i,
-        isToday:
-          date.getDate() === today.getDate() &&
-          date.getMonth() === today.getMonth() &&
-          date.getFullYear() === today.getFullYear(),
-        dayName: this.dayNames[date.getDay()],
-      });
-    }
-
-    this.calendarDays.set(calendarDays);
   }
 
   async openSaveHabitModal(habit?: Habit) {
