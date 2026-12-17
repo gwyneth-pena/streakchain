@@ -4,10 +4,6 @@ StreakChain is a habit-tracking web app. Users create daily habits with a monthl
 
 The frontend is built with **Angular 21** and **Bootstrap 5**, and talks to a separate REST API.
 
-## Screenshots
-
-<img width="1404" height="482" alt="StreakChain screenshot 1" src="https://github.com/user-attachments/assets/eb0c6bb5-9d17-4e34-a763-73f9a7d18bd2" />
-<img width="1404" height="422" alt="StreakChain screenshot 2" src="https://github.com/user-attachments/assets/f6bdad87-96a3-409a-a2f1-c0bbc8d1863f" />
 
 ## Features
 
